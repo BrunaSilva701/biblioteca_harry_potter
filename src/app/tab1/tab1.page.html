@@ -1,17 +1,63 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-title>Biblioteca Mágica</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+  <div class="introducao">
+    <h1>Bem-vindo à Biblioteca Harry Potter!</h1>
+    
+    <ion-button
+      expand="block"
+      (click)="buscarLivros()">
+      Buscar Livros
+    </ion-button>
+  </div>
+
+  <p *ngIf="erro">
+    {{ erro }}
+  </p>
+
+  <div class="lista-livros" *ngIf="livros.length > 0">
+
+    <h2>Livros disponíveis</h2>
+
+    <ion-list>
+      <ion-item
+        *ngFor="let livro of livros"
+        button
+        (click)="selecionarLivro(livro)">
+
+        <ion-label>
+          <h3>{{ livro.title }}</h3>
+          <p>Ano de publicação: {{ getAno(livro.releaseDate) }}</p>
+        </ion-label>
+
+      </ion-item>
+    </ion-list>
+
+  </div>
+
+  <ion-card *ngIf="livroSelecionado">
+
+    <img
+      [src]="livroSelecionado.cover"
+      [alt]="'Capa do livro ' + livroSelecionado.title"
+    />
+
+    <ion-card-header>
+      <ion-card-title>
+        {{ livroSelecionado.title }}
+      </ion-card-title>
+
+      <ion-card-subtitle>
+        Ano de publicação:
+        {{ getAno(livroSelecionado.releaseDate) }}
+      </ion-card-subtitle>
+    </ion-card-header>
+
+  </ion-card>
+
 </ion-content>
