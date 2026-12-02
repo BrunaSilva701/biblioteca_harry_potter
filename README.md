@@ -26,7 +26,7 @@
 4. ionic serve
 5. ionic generate service services/livros
 
-## Previsualização para celular
+## Pré-visualização para celular
 <kbd>
 <img src="./docs/image/image.png" alt="pré-visualização do app" width="300px" />
 </kbd>
